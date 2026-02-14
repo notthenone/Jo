@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jo-Mari Afrika</title>
+
+<!-- Luxury Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #f8f8f8;
+    overflow: hidden;
+    transition: background 1.5s ease;
+}
+
+.invitation {
+    width: 85%;
+    max-width: 600px;
+    padding: 50px 40px;
+    text-align: center;
+    border-radius: 20px;
+    border: 2px solid gold;
+    box-shadow: 0 0 25px rgba(212,175,55,0.6);
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    transition: all 1s ease;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #d4af37;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 35px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    background: gold;
+    color: black;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #d4af37;
+}
+
+.signature {
+    margin-top: 30px;
+    font-style: italic;
+    color: #d4af37;
+}
+
+/* Floating romance */
+.romance {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+}
+
+.floating {
+    position: absolute;
+    font-size: 26px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="invitation" id="content">
+    <h1>Jo-Mari Afrika</h1>
+
+    <p>
+        From this day forward, you are my Valentine.
+    </p>
+
+    <p>
+        You are my peace, my joy,  
+        My beautiful princess,  
+        You are elegance wrapped in grace,  
+        softness wrapped in strength,  
+        and love wrapped in the most radiant smile.
+    </p>
+
+    <button onclick="acknowledge()">Acknowledge</button>
+
+    <div class="signature">
+        — KIAYLE, Your Man.
+    </div>
+</div>
+
+<div class="romance" id="romance"></div>
+
+<script>
+function acknowledge() {
+
+    document.body.style.background = "linear-gradient(135deg, #2b0000, #7a0000)";
+
+    const romance = document.getElementById("romance");
+
+    for (let i = 0; i < 40; i++) {
+        let element = document.createElement("div");
+        element.classList.add("floating");
+        element.style.left = Math.random() * 100 + "vw";
+        element.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        element.innerHTML = Math.random() > 0.5 ? "❤️" : "🌹";
+        romance.appendChild(element);
+    }
+
+    document.getElementById("content").innerHTML = `
+        <h1 style="color:#d4af37;">Forever My Valentine</h1>
+        <p>
+            You are the queen of my heart,  
+            the softness in my strength,  
+            and the love I cherish endlessly.
+        </p>
+        <p>
+        A true princess in every way.
+    </p>
+        <div class="signature">
+            — KIAYLE, Your Man.
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
